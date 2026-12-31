@@ -1,0 +1,33 @@
+[package]
+name = "orbit-browser"
+version = "0.3.4"
+edition = "2024"
+
+[[bin]]
+name = "Orbit"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+argon2 = { version = "0.5", features = ["zeroize"] }
+chacha20poly1305 = "0.10"
+zeroize = { version = "1", features = ["derive"] }
+mail-parser = "0.11"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+url = "2"
+webview2-com = "0.39.1"
+windows = { version = "0.62", features = [
+    "Win32_Graphics_Gdi", "Win32_System_Com", "Win32_System_LibraryLoader",
+    "Win32_System_DataExchange", "Win32_System_Memory", "Win32_System_Ole",
+    "Win32_UI_HiDpi", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Controls_Dialogs", "Win32_UI_Shell", "Win32_UI_Shell_Common",
+    "Win32_System_ProcessStatus", "Win32_System_Threading",
+] }
+
+[build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+strip = true
+

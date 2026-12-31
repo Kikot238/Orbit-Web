@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Orbit</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+  <div id="strip">
+    <button data-action="tabs" data-icon="down" title="All tabs"></button>
+    <div id="tabs" role="tablist"></div>
+    <button data-action="new" data-icon="plus" title="New tab (Ctrl+T)"></button>
+    <div id="drag"></div>
+    <span id="privateBadge" hidden><span data-icon="shield"></span>Incognito</span>
+    <div class="window">
+      <button data-action="minimize" data-icon="min" title="Minimize"></button>
+      <button data-action="maximize" data-icon="max" title="Maximize"></button>
+      <button data-action="exit" data-icon="x" title="Close window"></button>
+    </div>
+  </div>
+  <nav>
+    <button data-action="back" data-icon="back" disabled title="Back (Alt+Left)"></button>
+    <button data-action="forward" data-icon="forward" disabled title="Forward (Alt+Right)"></button>
+    <button id="reload" data-icon="reload" title="Reload (Ctrl+R)"></button>
+    <button data-action="home" data-icon="home" title="Home (Alt+Home)"></button>
+    <form id="omnibox">
+      <span id="site" data-icon="search"></span>
+      <input id="address" aria-label="Address and search bar" autocomplete="off" spellcheck="false" placeholder="Search Google or type a URL">
+      <button type="button" id="zoom" data-action="zoomReset" title="Reset zoom" hidden></button>
+      <button type="button" data-action="star" data-icon="star" title="Bookmark this tab (Ctrl+D)"></button>
+    </form>
+    <button data-action="bookmarks" data-icon="bookmarks" title="Bookmarks (Ctrl+Shift+O)"></button>
+    <button data-action="history" data-icon="history" title="History (Ctrl+H)"></button>
+    <button data-action="extensions" data-icon="puzzle" title="Extensions (Ctrl+Shift+X)"></button>
+    <button data-action="privacy" data-icon="shield" title="Privacy and security (Ctrl+Shift+Delete)"></button>
+    <button data-action="menu" data-icon="menu" title="Orbit menu"></button>
+  </nav>
+  <div id="line" hidden></div>
+  <div id="notice" hidden role="status"></div>
+</header>
+<div id="workspace">
+<main>
+  <section id="certificate" aria-labelledby="certTitle" hidden>
+    <div class="certBody">
+      <svg class="certArt" viewBox="0 0 320 160" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="shieldFace" x1="0" y1="0" x2=".75" y2="1">
+            <stop stop-color="#ffb99a"/><stop offset=".4" stop-color="#ff776d"/><stop offset="1" stop-color="#db3557"/>
+          </linearGradient>
+          <linearGradient id="shieldEdge" x2=".3" y2="1">
+            <stop stop-color="#ffdbbf"/><stop offset=".58" stop-color="#ff9384"/><stop offset="1" stop-color="#ed4f6a"/>
+          </linearGradient>
+          <linearGradient id="ring" x2="1" y2="0">
+            <stop stop-color="#546f99"/><stop offset=".5" stop-color="#bad9ff"/><stop offset="1" stop-color="#6687b9"/>
+          </linearGradient>
+          <path id="glint" d="M0 -6Q.6 -.6 5 0Q.6 .6 0 6Q-.6 .6 -5 0Q-.6 -.6 0 -6" fill="currentColor"/>
+        </defs>
+        <g stroke="#57739e">
+          <circle cx="160" cy="79" r="73" stroke-dasharray="2 6" opacity=".55"/>
+          <circle cx="160" cy="79" r="62" opacity=".3"/>
+          <ellipse cx="160" cy="80" rx="126" ry="29" transform="rotate(-16 160 80)" opacity=".82"/>
+        </g>
+        <g fill="#809cc3">
+          <circle cx="61" cy="51" r="1.5"/><circle cx="288" cy="92" r="1.6"/>
+          <circle cx="222" cy="118" r="3"/><circle cx="96" cy="139" r="1.5"/>
+          <circle cx="248" cy="26" r="1.6"/><circle cx="26" cy="81" r="1"/>
+        </g>
+        <g color="#a0c4f9"><use href="#glint" x="84" y="34"/><use href="#glint" x="257" y="104"/></g>
+        <circle cx="262" cy="34" r="5" fill="#90b9f2"/>
+        <path d="M160 26Q180 39 202 42Q206 43 206 48V72Q206 111 160 135Q114 111 114 72V48Q114 43 118 42Q140 39 160 26Z" fill="#a72f53"/>
+        <path d="M160 22Q180 35 202 38Q206 39 206 44V68Q206 107 160 131Q114 107 114 68V44Q114 39 118 38Q140 35 160 22Z" fill="url(#shieldFace)" stroke="url(#shieldEdge)" stroke-width="2"/>
+        <path d="M160 29Q178 40 200 44V68Q200 104 160 124Z" fill="#be204b" opacity=".23"/>
+        <path d="M160 29Q178 40 200 44V68Q200 104 160 124Q120 104 120 68V44Q142 40 160 29Z" stroke="#fff" stroke-opacity=".4"/>
+        <path d="M154.5 56a5.5 5.5 0 0 1 11 0L164 79a4 4 0 0 1-8 0Z" fill="#fff8ef"/>
+        <circle cx="160" cy="95" r="5.5" fill="#fff8ef"/>
+        <path d="M34 80a126 29 0 0 0 252 0" transform="rotate(-16 160 80)" stroke="url(#ring)" stroke-width="1.8"/>
+        <circle cx="76" cy="125" r="4" fill="#e6f0ff"/>
+      </svg>
+      <div role="alert">
+        <h2 id="certTitle">This connection isn’t private</h2>
+        <p id="certMessage">Orbit couldn’t verify the identity of <bdi id="certHost" dir="ltr"></bdi>. Avoid entering passwords or payment details on this site.</p>
+      </div>
+      <div class="certActions">
+        <button id="certLeave"><span data-icon="back"></span><span id="certBackLabel">Go back</span></button>
+        <button id="certRetry"><span data-icon="reload"></span>Try again</button>
+      </div>
+      <details id="certDetails">
+        <summary><span data-icon="down"></span>Certificate details</summary>
+        <p id="certReason"></p>
+        <code id="certCode"></code>
+      </details>
+    </div>
+  </section>
+  <section id="start">
+    <h1><span data-icon="orbit"></span><span id="brand">Orbit</span></h1>
+    <form id="search">
+      <span data-icon="search"></span>
+      <input type="text" aria-label="Search or enter an address" autocomplete="off" spellcheck="false" placeholder="Search Google or type a URL">
+      <button data-icon="forward" title="Go"></button>
+    </form>
+    <div id="shortcuts"></div>
+    <p id="privateInfo" hidden>Orbit won’t save visits, passwords or bookmarks from this window. Close all Incognito windows to end the session. Downloads stay on your device. Websites and your network can still see your activity.</p>
+  </section>
+  <button id="custom" data-action="settings"><span data-icon="pencil"></span>Customize Orbit</button>
+</main>
+<aside hidden>
+  <div class="heading"><strong></strong><button data-action="dismiss" data-icon="x" title="Close panel"></button></div>
+  <div id="panel"></div>
+</aside>
+</div>
+<dialog>
+  <form id="edit">
+    <strong></strong>
+    <label>Name<input required maxlength="32" id="name" autocomplete="off"></label>
+    <label>URL<input required maxlength="4096" id="url" placeholder="example.com" autocomplete="off"></label>
+    <div id="error" role="alert"></div>
+    <div class="buttons">
+      <button type="button" id="remove">Remove</button>
+      <button type="button" id="cancel">Cancel</button>
+      <button class="primary">Save</button>
+    </div>
+  </form>
+</dialog>
+<input type="file" hidden id="bookmarkFile" accept=".html,.htm">
+<script>/*SCRIPT*/</script>
+</body></html>
